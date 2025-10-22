@@ -1,0 +1,141 @@
+/* Simple, clean CSS for Clothing Brand theme */
+/* Mobile-first responsive styles */
+
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --primary:#0f172a; /* dark navy */
+  --accent:#ff6b6b; /* brand accent */
+  --muted:#6b7280;
+  --shadow: 0 6px 18px rgba(16,24,40,0.08);
+  --max-w:1200px;
+  --radius:12px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin:0;
+  background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  color:var(--primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom:40px;
+}
+
+/* container */
+.container {
+  width: calc(100% - 32px);
+  max-width: var(--max-w);
+  margin: 28px auto;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+  padding: 10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo {
+  width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,var(--accent),#ff8a8a);
+  display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+}
+.brand h1 { font-size:18px; margin:0; }
+.nav-actions { display:flex; align-items:center; gap:12px; }
+
+/* search/input */
+.input {
+  background:#f3f4f6;border-radius:10px;padding:8px 12px;border:1px solid #e6e9ee;display:flex;gap:8px;align-items:center;
+}
+.input input{
+  border:0;background:transparent;outline:none;width:220px;
+}
+
+/* grid */
+.grid {
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:16px;
+}
+@media (min-width:800px){
+  .grid { grid-template-columns: repeat(3,1fr); }
+}
+@media (min-width:1100px){
+  .grid { grid-template-columns: repeat(4,1fr); }
+}
+
+/* cards */
+.card {
+  background:var(--card);
+  border-radius:12px;
+  padding:12px;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.card img {
+  width:100%;height:220px;object-fit:contain;border-radius:8px;
+}
+.card h3 { margin:0;font-size:15px; height:40px; overflow:hidden; }
+.card .price { font-weight:700; color:var(--accent); font-size:16px; }
+
+/* button */
+.btn {
+  background:var(--primary); color: white; border:0;padding:8px 12px;border-radius:10px; cursor:pointer;
+}
+.btn.secondary { background:transparent; color:var(--primary); border:1px solid #e6e9ee; }
+.btn.small { padding:6px 8px; font-size:14px; border-radius:8px; }
+
+/* filters row */
+.filters {
+  display:flex; gap:10px; align-items:center; margin:18px 0; flex-wrap:wrap;
+}
+.filters select, .filters .sort { padding:8px 10px; border-radius:10px; border:1px solid #e6e9ee; background:white; }
+
+/* product detail */
+.detail {
+  display:flex; flex-direction:column; gap:16px;
+}
+@media (min-width:900px){
+  .detail { flex-direction:row; }
+  .detail .left { flex:1; }
+  .detail .right { flex:1; }
+}
+.detail img { width:100%; max-height:520px; object-fit:contain; border-radius:12px; }
+
+/* cart */
+.cart-list { display:flex; flex-direction:column; gap:12px; }
+.cart-item { display:flex; gap:12px; background:var(--card); padding:12px; border-radius:10px; align-items:center; box-shadow: var(--shadow) }
+.cart-item img { width:90px; height:90px; object-fit:contain; border-radius:8px; }
+.qty-input { width:70px; padding:6px; border-radius:8px; border:1px solid #e6e9ee; }
+
+/* footer totals */
+.totals { margin-top:12px; background:var(--card); padding:12px; border-radius:10px; box-shadow: var(--shadow) }
+
+/* spinner */
+.spinner {
+  width:48px;height:48px;border-radius:50%;border:6px solid #eceef2;border-top-color:var(--accent);animation:spin 1s linear infinite;margin:24px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* small utilities */
+.text-muted { color:var(--muted); font-size:14px; }
+.center { text-align:center; }
+.space-between { display:flex; justify-content:space-between; align-items:center; }
+
+/* nice little card for hero */
+.hero {
+  background:linear-gradient(90deg, rgba(255,107,107,0.08), rgba(15,23,42,0.02));
+  padding:18px; border-radius:12px; display:flex; justify-content:space-between; gap:12px; align-items:center;
+}
